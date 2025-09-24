@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Sphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-gradient-to-r from-purple-200 to-green-200 min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <nav id="navbar" class="bg-gradient-to-r from-purple-300 via-green-300 to-green-400 shadow-lg p-4 flex justify-between items-center">
+        <div class="text-3xl font-extrabold text-purple-700">Skill Sphere</div>
+        <div id="nav-buttons">
+            <a href="#login" class="mr-4 text-white hover:text-purple-300">Login</a>
+            <a href="#signup" class="bg-green-300 text-white px-6 py-3 rounded-lg hover:bg-green-400 transition">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+    <div id="login-page" class="container mx-auto mt-10 max-w-md">
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-3xl font-extrabold mb-6 text-center text-purple-500">Login</h2>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="login-email" class="block text-gray-700 mb-2">Email</label>
+                    <input 
+                        type="email" 
+                        id="login-email" 
+                        required 
+                        class="w-full px-3 py-2 border-2 border-green-300 rounded-lg focus:outline-none focus:border-green-500"
+                    >
+                </div>
+                <div class="mb-6">
+                    <label for="login-password" class="block text-gray-700 mb-2">Password</label>
+                    <input 
+                        type="password" 
+                        id="login-password" 
+                        required 
+                        class="w-full px-3 py-2 border-2 border-green-300 rounded-lg focus:outline-none focus:border-green-500"
+                    >
+                </div>
+                <button 
+                    type="submit" 
+                    class="w-full bg-purple-400 text-white py-2 rounded-lg hover:bg-purple-500 transition"
+                >
+                    Login
+                </button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">
+                Don't have an account? 
+                <a href="#signup" class="text-purple-500 hover:underline">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="container mx-auto mt-10 max-w-md hidden">
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-3xl font-extrabold mb-6 text-center text-green-500">Sign Up</h2>
+            <form id="signup-form">
+                <div class="mb-4">
+                    <label for="signup-name" class="block text-gray-700 mb-2">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="signup-name" 
+                        required 
+                        class="w-full px-3 py-2 border-2 border-green-300 rounded-lg focus:outline-none focus:border-green-500"
+                    >
+                </div>
+                <div class="mb-4">
+                    <label for="signup-email" class="block text-gray-700 mb-2">Email</label>
+                    <input 
+                        type="email" 
+                        id="signup-email" 
+                        required 
+                        class="w-full px-3 py-2 border-2 border-green-300 rounded-lg focus:outline-none focus:border-green-500"
+                    >
+                </div>
+                <div class="mb-4">
+                    <label for="signup-password" class="block text-gray-700 mb-2">Password</label>
+                    <input 
+                        type="password" 
+                        id="signup-password" 
+                        required 
+                        minlength="8"
+                        class="w-full px-3 py-2 border-2 border-green-300 rounded-lg focus:outline-none focus:border-green-500"
+                    >
+                    <p id="password-strength" class="text-sm mt-1"></p>
+                </div>
+                <div class="mb-6">
+                    <label for="signup-confirm-password" class="block text-gray-700 mb-2">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="signup-confirm-password" 
+                        required 
+                        class="w-full px-3 py-2 border-2 border-green-300 rounded-lg focus:outline-none focus:border-green-500"
+                    >
+                </div>
+                <button 
+                    type="submit" 
+                    class="w-full bg-green-300 text-white py-2 rounded-lg hover:bg-green-400 transition"
+                >
+                    Create Account
+                </button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">
+                Already have an account? 
+                <a href="#login" class="text-blue-500 hover:underline">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Course Recommendation Page -->
+    <div id="recommendation-page" class="container mx-auto p-6 max-w-4xl hidden">
+        <div class="bg-white shadow-lg rounded-lg p-8">
+            <h1 class="text-3xl font-extrabold mb-6 text-center text-blue-500">Skill Sphere - Personalized Recommendations</h1>
+            <!-- Personal Information -->
+            <div class="mb-6">
+                <label for="name" class="block text-sm font-medium mb-2 text-gray-700">Your Name</label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    placeholder="Enter your name" 
+                    class="w-full p-3 border-2 border-green-300 rounded-lg focus:outline-none focus:border-green-500"
+                />
+            </div>
+
+            <!-- Button to Select Interests -->
+            <button 
+                id="select-interests-btn"
+                class="w-full bg-green-400 text-white py-2 rounded-lg mb-6 hover:bg-green-500 transition"
+            >
+                Select Your Interest
+            </button>
+
+            <!-- Interests Selection (Initially Hidden) -->
+            <div id="interests-selection" class="mb-6 hidden">
+                <label class="block text-sm font-medium mb-2 text-gray-700">Select Your Interest</label>
+                <div id="interests-container" class="grid grid-cols-2 gap-4">
+                    <!-- Interests options will appear here dynamically -->
+                </div>
+            </div>
+
+            <!-- Skill Level Selection -->
+            <div class="mb-6">
+                <label for="skillLevel" class="block text-sm font-medium mb-2 text-gray-700">Skill Level</label>
+                <select 
+                    id="skillLevel" 
+                    class="w-full p-3 border-2 border-green-300 rounded-lg focus:outline-none focus:border-green-500"
+                >
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+
+            <!-- Recommend Courses Button -->
+            <button 
+                id="recommend-btn"
+                class="w-full bg-blue-400 text-white p-3 rounded-lg hover:bg-blue-500 transition"
+            >
+                Get Skill Recommendations
+            </button>
+
+            <!-- Recommendations Container -->
+            <div id="recommendations" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Section -->
+    <script>
+        // Show the login page and hide the signup page initially
+        document.getElementById('login-page').style.display = 'block';
+        document.getElementById('signup-page').style.display = 'none';
+
+        // Add event listeners to navigation buttons
+        document.querySelectorAll('#nav-buttons a').forEach(button => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                const target = event.target.getAttribute('href');
+                if (target === '#login') {
+                    document.getElementById('login-page').style.display = 'block';
+                    document.getElementById('signup-page').style.display = 'none';
+                    document.getElementById('recommendation-page').style.display = 'none';
+                } else if (target === '#signup') {
+                    document.getElementById('signup-page').style.display = 'block';
+                    document.getElementById('login-page').style.display = 'none';
+                    document.getElementById('recommendation-page').style.display = 'none';
+                }
+            });
+        });
+
+        // Show password strength message
+        const signupPassword = document.getElementById('signup-password');
+        const passwordStrength = document.getElementById('password-strength');
+
+        signupPassword.addEventListener('input', () => {
+            const value = signupPassword.value;
+            if (value.length < 8) {
+                passwordStrength.textContent = 'Password must be at least 8 characters.';
+                passwordStrength.className = 'text-red-500';
+            } else {
+                passwordStrength.textContent = 'Strong password!';
+                passwordStrength.className = 'text-green-500';
+            }
+        });
+        // Signup Form Logic
+        document.getElementById('signup-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+
+            if (password !== confirmPassword) {
+                Swal.fire('Error', 'Passwords do not match', 'error');
+                return;
+            }
+
+            Swal.fire('Success', 'Account created successfully', 'success').then(() => {
+                document.getElementById('signup-page').style.display = 'none';
+                document.getElementById('login-page').style.display = 'block';
+            });
+        });
+
+        // Login Form Logic
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            // Here we are assuming login is successful.
+            // You can implement your authentication logic here
+            Swal.fire('Success', 'Login successful!', 'success').then(() => {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('recommendation-page').style.display = 'block';
+                populateInterests();
+            });
+        });
+
+        // Populate Interests for Recommendations
+        function populateInterests() {
+            const interests = ['Web Development', 'Data Science', 'Machine Learning', 'Blockchain', 'Cybersecurity', 'Design', 'Cloud Computing', 'AI & Deep Learning', 'Digital Marketing', 'Business Analytics'];
+            const container = document.getElementById('interests-container');
+            container.innerHTML = '';
+            interests.forEach(interest => {
+                const interestBox = document.createElement('div');
+                interestBox.classList.add('bg-yellow-100', 'p-4', 'rounded-lg', 'shadow-md', 'text-center');
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'interest';
+                radio.value = interest;
+                radio.id = `interest-${interest}`;
+                const label = document.createElement('label');
+                label.setAttribute('for', `interest-${interest}`);
+                label.textContent = interest;
+                interestBox.appendChild(radio);
+                interestBox.appendChild(label);
+                container.appendChild(interestBox);
+            });
+        }
+
+        // Show Interests Selection Section
+        document.getElementById('select-interests-btn').addEventListener('click', () => {
+            document.getElementById('interests-selection').classList.remove('hidden');
+        });
+
+        // Course Recommendation Logic
+        document.getElementById('recommend-btn').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const skillLevel = document.getElementById('skillLevel').value;
+            const selectedInterest = document.querySelector('input[name="interest"]:checked');
+
+            if (!name || !skillLevel || !selectedInterest) {
+                Swal.fire('Error', 'Please complete all fields', 'error');
+                return;
+            }
+
+            const recommendations = {
+                'Web Development': {
+                    beginner: [
+                        { course: 'HTML & CSS Basics', link: 'https://www.freecodecamp.org/learn/responsive-web-design/basic-html-and-html5/' },
+                        { course: 'Intro to JavaScript', link: 'https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/basic-javascript/' },
+                        { course: 'Front end Web development', link: 'https://www.udemy.com/topic/front-end-web-development/free/' },
+                        { course: 'Responsive Web Design', link: 'https://www.freecodecamp.org/learn/responsive-web-design/' },
+                        { course: 'JavaScript Algorithms and Data Structures', link: 'https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/' }
+                    ],
+                    intermediate: [
+                        { course: 'Advanced JavaScript', link: 'https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/es6/' },
+                        { course: 'React for Beginners', link: 'https://www.freecodecamp.org/learn/front-end-libraries/react/' },
+                        { course: 'Node.js and Express.js', link: 'https://www.udemy.com/course/the-complete-nodejs-developer-course-2/' }
+                    ],
+                    advanced: [
+                        { course: 'Full Stack Development', link: 'https://www.freecodecamp.org/learn/back-end-development-and-apis/' }, { course: 'Web Security Essentials', link: 'https://www.udemy.com/course/web-security-101/' }, { course: 'Progressive Web Apps', link: 'https://www.udacity.com/course/advanced-web-development-nanodegree--nd036' } 
+                 ] 
+                }, 
+                'Data Science': { 
+                    beginner: [ 
+                        { course: 'Intro to Python', link: 'https://www.freecodecamp.org/learn/scientific-computing-with-python/python-for-everybody/' }, 
+                        { course: 'Basic Statistics', link: 'https://www.khanacademy.org/math/statistics-probability' }, 
+                        { course: 'Data Analysis with Python', link: 'https://www.coursera.org/learn/data-analysis-with-python' } 
+                    ], 
+                    intermediate: [ 
+                        { course: 'Pandas for Data Analysis', link: 'https://www.datacamp.com/courses/pandas-foundations' }, 
+                        { course: 'Machine Learning Basics', link: 'https://www.coursera.org/learn/machine-learning' }, 
+                        { course: 'Data Visualization with Python', link: 'https://www.coursera.org/learn/python-for-data-visualization' } 
+                    ], 
+                    advanced: [ 
+                        { course: 'Deep Learning with TensorFlow', link: 'https://www.coursera.org/learn/intro-to-tensorflow' },
+                        { course: 'Advanced Data Science', link: 'https://www.edx.org/course/advanced-data-science' }, 
+                        { course: 'Natural Language Processing', link: 'https://www.coursera.org/learn/language-processing' } 
+                    ] 
+                }, 
+                'Machine Learning': {
+                     beginner: [ 
+                        { course: 'Intro to Machine Learning', link: 'https://www.coursera.org/learn/machine-learning' },
+                        { course: 'Data Preprocessing Basics', link: 'https://www.mygreatlearning.com/academy/learn-for-free/courses/data-preprocessing'}, 
+                        { course: 'Machine Learning A-Z', link: 'https://www.udemy.com/course/machinelearning/' } 
+                    ], 
+                    intermediate: [ 
+                        { course: 'Model Evaluation', link: 'https://www.coursera.org/learn/machine-learning-models' }, 
+                        { course: 'Advanced Neural Networks', link: 'https://www.coursera.org/learn/neural-networks-deep-learning' }, 
+                        { course: 'Feature Engineering', link: 'https://www.coursera.org/learn/feature-engineering' } 
+                    ], advanced: [ 
+                        { course: 'Reinforcement Learning', link: 'https://www.coursera.org/learn/reinforcement-learning' }, 
+                        { course: 'Deep Reinforcement Learning', link: 'https://www.udemy.com/course/intro-to-reinforcement-learning/' }, 
+                        { course: 'Generative Adversarial Networks', link: 'https://www.coursera.org/learn/generative-adversarial-networks-gans' } 
+                    ] 
+                }, 
+                'Blockchain': { 
+                    beginner: [ 
+                        { course: 'Blockchain Basics', link: 'https://www.edx.org/course/blockchain-for-business' }, 
+                        { course: 'Intro to Ethereum', link: 'https://www.udemy.com/course/ethereum-and-solidity-the-complete-developers-guide/' }, 
+                        { course: 'Bitcoin and Cryptocurrency Technologies', link: 'https://www.coursera.org/learn/cryptocurrency' } 
+                ], intermediate: [ 
+                        { course: 'Developing Smart Contracts', link: 'https://www.udemy.com/course/ethereum-and-solidity-the-complete-developers-guide/' }, 
+                        { course: 'Blockchain Security', link: 'https://www.coursera.org/learn/blockchain-security' }, 
+                        { course: 'Decentralized Applications', link: 'https://www.udacity.com/course/blockchain-developer-nanodegree--nd1309' } 
+                ], advanced: [ 
+                        { course: 'Blockchain Scalability', link: 'https://www.edx.org/course/scaling-blockchain' }, 
+                        { course: 'Decentralized Finance', link: 'https://www.udemy.com/course/decentralized-finance-defi-complete-guide/' }, 
+                        { course: 'Advanced Blockchain Development', link: 'https://www.coursera.org/specializations/blockchain' } 
+                ] 
+            }, 
+            'Cybersecurity': { 
+                beginner: [ 
+                    { course: 'Intro to Cyber Security', link: 'https://www.coursera.org/learn/intro-cyber-security' }, 
+                    { course: 'Cybersecurity Fundamentals', link: 'https://www.edx.org/course/cybersecurity-fundamentals' },
+                    { course: 'CompTIA Security+ Certification', link: 'https://www.udemy.com/course/comptia-security-sy0-501-the-total-course/' }
+                    ],
+                    intermediate: [
+                        { course: 'Advanced Cybersecurity', link: 'https://www.udemy.com/course/cybersecurity-for-beginners/' },
+                        { course: 'Ethical Hacking', link: 'https://www.coursera.org/learn/ethical-hacking' }
+                    ],
+                    advanced: [
+                        { course: 'Certified Ethical Hacker', link: 'https://www.udemy.com/course/certified-ethical-hacker/' },
+                        { course: 'Cybersecurity Risk Management', link: 'https://www.coursera.org/learn/cybersecurity-risk-management' }
+                    ]
+                },
+                'Design': {
+                    beginner: [
+                        { course: 'Design for Beginners', link: 'https://www.coursera.org/learn/graphic-design' },
+                        { course: 'Intro to Graphic Design', link: 'https://www.udemy.com/course/learn-graphic-design/' },
+                        { course: 'Color Theory for Designers', link: 'https://www.udemy.com/course/color-theory-for-designers/' }
+                    ],
+                    intermediate: [
+                        { course: 'UI/UX Design with Figma', link: 'https://www.udemy.com/course/ui-ux-design-with-figma/' },
+                        { course: 'Adobe Photoshop for Beginners', link: 'https://www.udemy.com/course/adobe-photoshop-cc-complete-course/' }
+                    ],
+                    advanced: [
+                        { course: 'Advanced Graphic Design', link: 'https://www.udemy.com/course/advanced-graphic-design/' },
+                        { course: 'UX Research and Design', link: 'https://www.coursera.org/learn/ux-research-and-design' },
+                        { course: 'Design Thinking for Innovation', link: 'https://www.coursera.org/learn/design-thinking-innovation' }
+                    ]
+                },
+                'Cloud Computing': {
+                    beginner: [
+                        { course: 'Intro to Cloud Computing', link: 'https://www.coursera.org/learn/cloud-computing' },
+                        { course: 'AWS Cloud Practitioner Essentials', link: 'https://www.aws.training/Details/Curriculum?id=20685' },
+                        { course: 'Google Cloud Fundamentals', link: 'https://www.coursera.org/learn/gcp-fundamentals' }
+                    ],
+                    intermediate: [
+                        { course: 'Google Cloud Architect', link: 'https://www.coursera.org/professional-certificates/google-cloud-architect' },
+                        { course: 'AWS Solutions Architect', link: 'https://www.udemy.com/course/aws-certified-solutions-architect-associate/' }
+                    ],
+                    advanced: [
+                        { course: 'Architecting on AWS', link: 'https://www.coursera.org/learn/aws-architecture' },
+                        { course: 'Cloud Security', link: 'https://www.coursera.org/learn/cloud-security' },
+                        { course: 'Advanced Cloud Computing', link: 'https://www.udacity.com/course/cloud-dev-ops-nanodegree--nd9990' }
+                    ]
+                },
+                'AI & Deep Learning': {
+                    beginner: [
+                        { course: 'Intro to AI and ML', link: 'https://www.coursera.org/learn/ai-for-everyone' },
+                        { course: 'Intro to Deep Learning', link: 'https://www.udemy.com/course/deep-learning-python/' },
+                        { course: 'Machine Learning for Everyone', link: 'https://www.coursera.org/learn/machine-learning-for-everyone' }
+                    ],
+                    intermediate: [
+                        { course: 'TensorFlow for Beginners', link: 'https://www.coursera.org/learn/introduction-to-tensorflow' },
+                        { course: 'Deep Learning Specialization', link: 'https://www.coursera.org/specializations/deep-learning' }
+                    ],
+                    advanced: [
+                        { course: 'AI for Healthcare', link: 'https://www.coursera.org/learn/ai-for-healthcare' },
+                        { course: 'Advanced Deep Learning & Reinforcement Learning', link: 'https://www.udacity.com/course/advanced-deep-learning-and-reinforcement-learning-nanodegree--nd893' },
+                        { course: 'Natural language processing advanced', link: 'https://www.coursera.org/courses?query=nlp'  }
+                    ]
+                },
+                'Digital Marketing': {
+                    beginner: [
+                    { course: 'Digital Marketing Basics', link: 'https://www.coursera.org/learn/digital-marketing' },
+                        { course: 'SEO for Beginners', link: 'https://www.udemy.com/course/seo-for-beginners/' },
+                        { course: 'Social Media Marketing', link: 'https://www.coursera.org/learn/social-media-marketing' }
+                    ],
+                    intermediate: [
+                        { course: 'Content Marketing', link: 'https://www.coursera.org/learn/content-marketing' },
+                        { course: 'Email Marketing Basics', link: 'https://www.udemy.com/course/email-marketing-basics/' }
+                    ],
+                    advanced: [
+                        { course: 'Digital Marketing Analytics', link: 'https://www.coursera.org/learn/digital-marketing-analytics' },
+                        { course: 'Advanced Social Media Marketing', link: 'https://www.udemy.com/course/advanced-social-media-marketing/' },
+                        { course: 'Digital Marketing Strategy', link: 'https://www.coursera.org/learn/digital-marketing-strategy' }
+                    ]
+                },
+                'Business Analytics': {
+                    beginner: [
+                        { course: 'Business Analytics Basics', link: 'https://www.coursera.org/learn/business-analytics' },
+                        { course: 'Data Visualization with Excel', link: 'https://www.udemy.com/course/excel-business-analytics/' },
+                        { course: 'Introduction to Business Analytics', link: 'https://www.edx.org/course/introduction-to-business-analytics' }
+                    ],
+                    intermediate: [
+                        { course: 'Advanced Business Analytics', link: 'https://www.udemy.com/course/business-analytics-for-leaders/' },
+                        { course: 'Predictive Analytics', link: 'https://www.coursera.org/learn/predictive-analytics' }
+                    ],
+                    advanced: [
+                        { course: 'Business Analytics Capstone', link: 'https://www.coursera.org/learn/business-analytics-capstone' },
+                        { course: 'Data-Driven Decision Making', link: 'https://www.coursera.org/learn/data-driven-decision-making' },
+                        { course: 'Advanced Data Visualization', link: 'https://www.udacity.com/course/advanced-data-visualization-nanodegree--nd197' }
+                    ]
+                }
+            };
+
+            const interest = selectedInterest.value;
+            const skill = skillLevel.toLowerCase();
+            const selectedCourses = recommendations[interest][skill];
+
+            const recommendationsContainer = document.getElementById('recommendations');
+            recommendationsContainer.innerHTML = '';
+            selectedCourses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.classList.add('bg-yellow-100', 'p-4', 'rounded-lg', 'shadow-md', 'transition', 'hover:shadow-xl');
+                const courseTitle = document.createElement('h3');
+                courseTitle.classList.add('font-bold', 'text-lg', 'text-red-600');
+                courseTitle.textContent = course.course;
+                const courseLink = document.createElement('a');
+                courseLink.classList.add('text-blue-500', 'hover:underline');
+                courseLink.href = course.link;
+                courseLink.target = '_blank';
+                courseLink.textContent = 'Learn More';
+                courseCard.appendChild(courseTitle);
+                courseCard.appendChild(courseLink);
+                recommendationsContainer.appendChild(courseCard);
+            });
+        });
+    </script>
+</body>
+</html>
